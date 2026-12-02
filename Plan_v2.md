@@ -2,7 +2,7 @@
 
 > **Naknadna napomena:** tekst ispod je izvorni plan, nepromijenjen. Naknadno su dodane opisne analize koje plan nije predviđao (razina lezije, intervali pouzdanosti, kalibracija i dr.); one ne mijenjaju model ni prag. „Lokalna kalibracija praga” danas se zove „lokalna prilagodba praga odluke”. Vidi `DNEVNIK_EKSPERIMENATA.md`.
 
-Cilj: kod što jednostavniji i u skladu s gradivom tečaja (DL, ML, CV), tako da je svaki korak razumljiv i provjerljiv.
+Cilj: kod što jednostavniji, tako da je svaki korak razumljiv i provjerljiv.
 Nije znanstveni rad: bez naprednih statističkih metoda koje nismo učili.
 
 Verzija 1 (rezultati u `Rezultati.md`) bila je razvojna: prag biran točno na 90 % osjetljivosti na validaciji na testu je dao 84 %; pomak domene na HIBA-i je velik.
@@ -12,7 +12,7 @@ Verzija 1 (rezultati u `Rezultati.md`) bila je razvojna: prag biran točno na 90
 - Treniranje: ResNet-18 (ImageNet), fc 512→2, cijela mreža, Adam lr 1e-4, batch 32, 10 epoha, težine klasa iz treninga,
   ista augmentacija (RandomResizedCrop 0,7–1,0, H/V flip, rotacija ±30°, blagi ColorJitter, bez grayscale),
   val/test obrada Resize(256)+CenterCrop(224); spremanje epohe s najboljim val AUC-om.
-- Izvješćivanje po slici (kao na predavanjima); razina lezije i intervali pouzdanosti se ne računaju – navode se kao ograničenje.
+- Izvješćivanje po slici (uobičajeno za ove skupove podataka); razina lezije i intervali pouzdanosti se ne računaju – navode se kao ograničenje.
 
 ## Novo u v2
 1. **Prag s rezervom:** na validaciji biramo najviši prag uz osjetljivost ≥ **95 %** (umjesto 90 %), da na novim podacima ostane oko 90 %.

@@ -29,7 +29,7 @@ SKUPINE_KOZE = {"I": "I–II", "II": "I–II", "III": "III–IV", "IV": "III–I
 
 
 class HibaDataset(Dataset):
-    # HIBA nije složena u mape po klasama, pa ImageFolder ne radi – vlastiti Dataset (DL20)
+    # HIBA nije složena u mape po klasama, pa ImageFolder ne radi – vlastiti Dataset
     def __init__(self, tablica, putanje, transform):
         self.tablica = tablica          # tablica s isic_id i oznakom
         self.putanje = putanje          # isic_id -> datoteka

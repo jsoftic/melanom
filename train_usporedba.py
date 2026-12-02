@@ -1,7 +1,7 @@
 #
 # USPOREDNI MODELI – unaprijed zapisani u dnevniku eksperimenata (prije pokretanja)
 # Isti podaci (data_split), ista augmentacija, iste težine klasa, 10 epoha, najbolja epoha po validacijskom AUC-u.
-#   zamrznuti  : ResNet-18 sa zamrznutim slojevima – uči se SAMO zadnji sloj (recept DL17/DL18), lr 1e-3
+#   zamrznuti  : ResNet-18 sa zamrznutim slojevima – uči se SAMO zadnji sloj, lr 1e-3
 #   seed_123   : isti model kao glavni, samo drugi seed treninga (podjela podataka ostaje ista, seed 42)
 #   seed_2024  : isto, seed 2024
 # Pokretanje:  python train_usporedba.py zamrznuti          (pravo treniranje)
@@ -49,7 +49,7 @@ def main() -> None:
     train_loader, val_loader, classes, class_weights = make_dataloaders_with_imagefolder()
     model = build_model(num_classes=len(classes)).to(device)               # ResNet-18, novi zadnji sloj
 
-    if zamrznuti:                                       # recept s predavanja DL17/DL18
+    if zamrznuti:                                       # zamrznuta mreža, uči se samo zadnji sloj
         for param in model.parameters():
             param.requires_grad = False                 # zamrzni sve težine
         for param in model.fc.parameters():

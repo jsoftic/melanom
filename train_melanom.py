@@ -16,7 +16,7 @@ from torch.utils.tensorboard import SummaryWriter         # zapis tijeka učenja
 from torchvision import transforms                        # obrada i augmentacija slika
 from torchvision.datasets import ImageFolder              # čita slike iz mapa po klasama
 from torchvision.models import resnet18, ResNet18_Weights # ResNet-18 i njegove ImageNet težine
-from sklearn.metrics import roc_auc_score                 # AUC iz vjerojatnosti (ML5)
+from sklearn.metrics import roc_auc_score                 # AUC iz vjerojatnosti
 
 
 #
@@ -77,7 +77,7 @@ def make_dataloaders_with_imagefolder() -> Tuple[DataLoader, DataLoader, list, t
     if train_ds.class_to_idx["1_melanom"] != MELANOM:  # zaštita: melanom mora imati indeks 1
         raise ValueError("Melanom nema indeks 1!")
 
-    # Težine klasa – SAMO iz trening skupa: n / (broj_klasa × n_klase)  (DL6, ML8)
+    # Težine klasa – SAMO iz trening skupa: n / (broj_klasa × n_klase)
     n_po_klasi = torch.bincount(torch.tensor(train_ds.targets))       # [broj ostalo, broj melanom]
     class_weights = len(train_ds) / (len(n_po_klasi) * n_po_klasi.float())   # rjeđa klasa -> veća težina
     print("Trening slike po klasi:", n_po_klasi.tolist(), "| težine klasa:", class_weights)

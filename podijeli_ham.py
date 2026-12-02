@@ -8,7 +8,7 @@ import shutil                                          # kopiranje datoteka
 from pathlib import Path                               # putanje do mapa i datoteka
 
 import pandas as pd                                    # tablice
-from sklearn.model_selection import train_test_split  # stratificirana podjela (DL6, ML)
+from sklearn.model_selection import train_test_split  # stratificirana podjela
 
 
 #                             POSTAVKE
