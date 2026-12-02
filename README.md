@@ -24,7 +24,7 @@ Podaci **nisu u repozitoriju** (veličina i licence). Preuzimaju se s izvora:
 |---|---|---|---|
 | **HAM10000** | trening / validacija / test | Tschandl i sur., *Scientific Data* 2018; [Harvard Dataverse, doi:10.7910/DVN/DBW86T](https://doi.org/10.7910/DVN/DBW86T); [Kaggle](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000) | CC BY-NC 4.0 |
 | **HIBA Skin Lesions** | vanjska provjera 1 (Buenos Aires) | Hospital Italiano de Buenos Aires, ISIC Archive, [doi:10.34970/559884](https://doi.org/10.34970/559884) | CC BY |
-| **BCN20000** | vanjska provjera 2 (Barcelona) – završni neovisni test | Hospital Clínic de Barcelona, [ISIC Archive](https://www.isic-archive.com) | CC BY-NC |
+| **BCN20000** | vanjska provjera 2 (Barcelona) – završni neovisni test | Hernández-Pérez i sur., *Scientific Data* 2024, [doi:10.1038/s41597-024-03387-w](https://doi.org/10.1038/s41597-024-03387-w); slike i metapodaci: [ISIC Archive, zbirka BCN20000](https://api.isic-archive.com/collections/249/) | CC BY-NC |
 
 **Očekivana struktura mapa nakon preuzimanja:**
 ```
@@ -105,6 +105,10 @@ Model iz 6. epohe (val AUC 0,902). Zaključani prag = **0,289**. Postupak je **r
 95 % CI: Wilsonova metoda; intervali po slici ne uzimaju u obzir da slike iste lezije (i lezije istog pacijenta) nisu neovisne, pa su okvirni; intervali koji uzorkuju cijele lezije ili pacijente su u ćeliji 13n (`rezultati/tablica_bootstrap.csv`). Preciznost ovisi i o udjelu melanoma u skupu. Upućivanja po melanomu = (TP + FP) / TP. Tablica: `rezultati/objedinjena_tablica.csv`.
 
 ![ROC s radnom točkom](rezultati/roc_radna_tocka.png)
+
+**Demo** (ćelija 11 u bilježnici; po jedan pronađen i jedan propušten melanom iz svakog skupa, zaključani prag):
+
+![Demo](rezultati/analiza_pogresaka/demo.png)
 
 **Glavni nalaz:** dobar rezultat na testu iz istog izvora **ne jamči** jednak rad u drugoj ustanovi. Razlike u osjetljivosti su velike, ali ih treba tumačiti uz različit sastav skupova, različite jedinice evaluacije i ovisnost opažanja.
 
