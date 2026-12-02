@@ -1,10 +1,10 @@
 #
-# USPOREDNI MODELI – unaprijed zapisani u dnevniku eksperimenata (prije pokretanja)
+# USPOREDNI MODELI
 # Isti podaci (data_split), ista augmentacija, iste težine klasa, 10 epoha, najbolja epoha po validacijskom AUC-u.
 #   zamrznuti  : ResNet-18 sa zamrznutim slojevima – uči se SAMO zadnji sloj, lr 1e-3
 #   seed_123   : isti model kao glavni, samo drugi seed treninga (podjela podataka ostaje ista, seed 42)
 #   seed_2024  : isto, seed 2024
-# Pokretanje:  python train_usporedba.py zamrznuti          (pravo treniranje)
+# Upotreba:    python train_usporedba.py zamrznuti          (pravo treniranje)
 #              python train_usporedba.py zamrznuti probni   (kratki probni pokretaj)
 # Glavni model (runs/melanom_resnet18) se NE dira.
 #
@@ -16,7 +16,7 @@ import torch                                              # PyTorch
 import torch.nn as nn                                     # funkcija gubitka
 from torch.utils.tensorboard import SummaryWriter         # zapis tijeka učenja
 
-# sve ostalo uzimamo iz glavne skripte – isti podaci, ista augmentacija, isti model, ista validacija
+# sve ostalo iz glavne skripte – isti podaci, ista augmentacija, isti model, ista validacija
 from train_melanom import (set_seed, make_dataloaders_with_imagefolder, build_model,
                            evaluate_val, LEARNING_RATE, LOG_EVERY)
 

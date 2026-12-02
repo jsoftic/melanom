@@ -40,7 +40,7 @@ MELANOM = 1                # indeks klase melanom (mapa 1_melanom)
 
 def set_seed(seed: int):
     torch.manual_seed(seed)              # iste početne težine novog sloja i isto miješanje slika
-    torch.cuda.manual_seed_all(seed)     # isto za GPU (ovdje ga nemamo, ne smeta)
+    torch.cuda.manual_seed_all(seed)     # isto za GPU (ovdje ga nema, ne smeta)
 
 
 def make_dataloaders_with_imagefolder() -> Tuple[DataLoader, DataLoader, list, torch.Tensor]:
@@ -101,10 +101,10 @@ def build_model(num_classes: int) -> nn.Module:
 
 @torch.no_grad()                                               # bez računanja gradijenata (samo procjena)
 def evaluate_val(model: nn.Module, loader: DataLoader, device: torch.device) -> dict:
-    # AUC te osjetljivost i specifičnost pri pragu 0,5 (pravi prag biramo u evaluate_melanom.py)
+    # AUC te osjetljivost i specifičnost pri pragu 0,5 (pravi prag bira se u evaluate_melanom.py)
     model.eval()                                            # način rada za procjenu (BatchNorm se ne mijenja)
-    sve_vjerojatnosti = []                                  # ovdje skupljamo skorove za melanom
-    sve_oznake = []                                         # ovdje skupljamo prave oznake
+    sve_vjerojatnosti = []                                  # ovdje se skupljaju skorovi za melanom
+    sve_oznake = []                                         # ovdje se skupljaju prave oznake
 
     for x, y in loader:                                     # batch po batch
         x = x.to(device, non_blocking=True)                 # slike na uređaj (CPU)
@@ -184,7 +184,7 @@ def main() -> None:
               f"osjetljivost@0.5={val['osjetljivost']:.3f} | specifičnost@0.5={val['specificnost']:.3f} | "
               f"{trajanje:.1f} min")
 
-        if val["auc"] >= best_val_auc:     # najbolji model biramo po AUC-u, NE po točnosti
+        if val["auc"] >= best_val_auc:     # najbolji model bira se po AUC-u, NE po točnosti
             best_val_auc = val["auc"]      # zapamti novi najbolji AUC
             torch.save(                    # spremi model kao rječnik (checkpoint)
                 {
@@ -203,5 +203,5 @@ def main() -> None:
     print(f"Model: {RUN_DIR / 'best_model.pt'}")
 
 
-if __name__ == "__main__":     # pokreće se samo kad skriptu pokrenemo izravno
+if __name__ == "__main__":     # pokreće se samo kad se skripta pokrene izravno
     main()

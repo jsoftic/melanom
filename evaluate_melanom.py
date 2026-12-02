@@ -24,7 +24,7 @@ from sklearn.metrics import roc_curve, roc_auc_score, confusion_matrix, Confusio
 MODEL_PATH = Path("runs") / "melanom_resnet18" / "best_model.pt"   # najbolji model iz treninga
 VAL_DIR = Path("data_split") / "val"                               # validacijske slike
 TEST_DIR = Path("data_split") / "test"                             # testne slike
-REZ_DIR = Path("rezultati") / "evaluacija"                         # kamo spremamo rezultate
+REZ_DIR = Path("rezultati") / "evaluacija"                         # mapa za rezultate
 PRAG_PATH = REZ_DIR / "prag.json"                                  # datoteka sa zaključanim pragom
 
 CILJNA_OSJETLJIVOST = 0.95    # cilj na validaciji s rezervom (v1: 0.90 dao je 84 % na testu)
@@ -48,7 +48,7 @@ def load_model(device):
     ckpt = torch.load(MODEL_PATH, map_location=device)            # rječnik koji je spremio train_melanom.py
     model = resnet18(weights=None)                                # prazan ResNet-18 (težine dolaze iz datoteke)
     model.fc = nn.Linear(model.fc.in_features, ckpt["num_classes"])   # isti zadnji sloj kao u treningu (512 -> 2)
-    model.load_state_dict(ckpt["model_state_dict"])               # naše naučene težine
+    model.load_state_dict(ckpt["model_state_dict"])               # naučene težine
     model.to(device)                                              # model na uređaj (CPU)
     model.eval()                                                  # način rada za procjenu
     print(f"Učitan model iz epohe {ckpt['epoch']} (val_AUC={ckpt['val_auc']:.4f})")
@@ -169,5 +169,5 @@ def main():
     print(f"\nSpremljeno u {REZ_DIR}")
 
 
-if __name__ == "__main__":     # pokreće se samo kad skriptu pokrenemo izravno
+if __name__ == "__main__":     # pokreće se samo kad se skripta pokrene izravno
     main()

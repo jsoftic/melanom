@@ -1,7 +1,7 @@
 #
 # Evaluacija usporednih modela – ISTO PRAVILO kao glavni model:
 # prag biran na HAM validaciji (najviši prag uz osjetljivost ≥ 95 %), zatim primijenjen na test, HIBA i BCN.
-# Pokretanje: python evaluate_usporedba.py glavni | zamrznuti | seed_123 | seed_2024
+# Upotreba: python evaluate_usporedba.py glavni | zamrznuti | seed_123 | seed_2024
 # Rezultati: rezultati/usporedba/metrike_<varijanta>.csv  (glavni rezultati i prag.json se NE diraju)
 #
 import sys                                     # ime varijante iz naredbenog retka

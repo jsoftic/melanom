@@ -34,7 +34,7 @@ def main():
     # 2) tablica LEZIJA: jedan redak = jedna lezija (sve njezine slike imaju istu dijagnozu)
     lezije = ham.groupby("lesion_id")["melanom"].first().reset_index()
 
-    # 3) dijelimo lezije: prvo 15 % za test, pa iz ostatka 15 % svih lezija za validaciju
+    # 3) podjela lezija: prvo 15 % za test, pa iz ostatka 15 % svih lezija za validaciju
     ostatak, test = train_test_split(lezije, test_size=TEST_RATIO,
                                      stratify=lezije["melanom"], random_state=SEED)   # odvoji test
     val_udio = VAL_RATIO / (1 - TEST_RATIO)            # 0.15 / 0.85 ≈ 0.176 ostatka = 15 % svih
@@ -78,5 +78,5 @@ def main():
     print("Gotovo.")
 
 
-if __name__ == "__main__":     # pokreće se samo kad skriptu pokrenemo izravno (python podijeli_ham.py)
+if __name__ == "__main__":     # pokreće se samo kad se skripta pokrene izravno (python podijeli_ham.py)
     main()

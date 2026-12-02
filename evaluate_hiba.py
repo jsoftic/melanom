@@ -13,7 +13,7 @@ from PIL import Image                         # otvaranje slika
 from torch.utils.data import Dataset, DataLoader   # vlastiti skup slika i batchevi
 from sklearn.metrics import roc_curve, roc_auc_score   # ROC i AUC
 
-# funkcije i postavke koje smo već napisali u evaluate_melanom.py (ista obrada i iste formule)
+# funkcije i postavke iz evaluate_melanom.py (ista obrada i iste formule)
 from evaluate_melanom import load_model, get_eval_transform, izracunaj_metrike, nacrtaj_matricu, MELANOM, PRAG_PATH
 
 
@@ -22,10 +22,10 @@ from evaluate_melanom import load_model, get_eval_transform, izracunaj_metrike, 
 #
 HIBA_DIR = Path("data") / "hiba"                                          # HIBA slike i tablica
 HAM_TEST_PRED = Path("rezultati") / "evaluacija" / "predikcije_test.csv"  # HAM test – za usporedni ROC
-REZ_DIR = Path("rezultati") / "hiba"                                      # kamo spremamo rezultate
+REZ_DIR = Path("rezultati") / "hiba"                                      # mapa za rezultate
 BATCH_SIZE = 32
 NUM_WORKERS = 4
-SKUPINE_KOZE = {"I": "I–II", "II": "I–II", "III": "III–IV", "IV": "III–IV"}   # spajamo tipove kože u skupine
+SKUPINE_KOZE = {"I": "I–II", "II": "I–II", "III": "III–IV", "IV": "III–IV"}   # spajanje tipova kože u skupine
 
 
 class HibaDataset(Dataset):
@@ -140,5 +140,5 @@ def main():
     print(f"\nSpremljeno u {REZ_DIR}")
 
 
-if __name__ == "__main__":     # pokreće se samo kad skriptu pokrenemo izravno
+if __name__ == "__main__":     # pokreće se samo kad se skripta pokrene izravno
     main()

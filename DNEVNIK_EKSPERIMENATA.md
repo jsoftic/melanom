@@ -20,7 +20,7 @@ Svrha: pokazati koji su skupovi podataka bili „viđeni” prije konačnih odlu
 | HAM test | **0,843** (140/166) | 0,748 | 0,894 |
 | HIBA | 0,622 (122/196) | 0,844 | 0,823 |
 
-**Što smo naučili:**
+**Zaključci verzije 1:**
 - Prag biran *točno* na 90 % na validaciji na testu daje samo 84 %. Pravilu je nedostajala rezerva: osjetljivost je s validacije na test pala i u v1 i u v2. To su samo dva mjerenja, a ne pravilo; pad u v2 granično je značajan (Fisher p = 0,043).
 - Na HIBA-i osjetljivost jako pada (pomak domene).
 
@@ -32,7 +32,7 @@ Svrha: pokazati koji su skupovi podataka bili „viđeni” prije konačnih odlu
 
 ## Verzija 2 – konačna
 
-**Unaprijed zapisane odluke** (`Plan_v2.md`, napisan prije ijedne evaluacije verzije 2):
+**Odluke verzije 2** (`Plan_v2.md`, donesene prije evaluacije verzije 2):
 - Sve isto kao v1 (podjela, model, augmentacija, treniranje).
 - **Jedina promjena postupka:** ciljna osjetljivost na validaciji **95 %** umjesto 90 %, kao rezerva za pad na novim podacima.
 - Novi sekundarni ishodi: lokalna prilagodba praga odluke na HIBA-i (pacijenti 50/50), Grad-CAM, **BCN20000 kao završni neovisni test, pokrenut jednom**.
@@ -48,7 +48,7 @@ Svrha: pokazati koji su skupovi podataka bili „viđeni” prije konačnih odlu
 | **BCN20000** | **0,439** | 0,879 | 0,754 | **prvi put otvoren nakon zaključavanja v2** |
 
 **Ograda:**
-- HAM test i HIBA su viđeni u verziji 1. Pravilo za prag (95 %) nastalo je *nakon* što smo vidjeli da 90 % na testu daje 84 %. Rezultati na HAM testu i HIBA-i u verziji 2 zato **nisu potpuno netaknuti**.
+- HAM test i HIBA su viđeni u verziji 1. Pravilo za prag (95 %) nastalo je *nakon* uvida da 90 % na testu daje 84 %. Rezultati na HAM testu i HIBA-i u verziji 2 zato **nisu potpuno netaknuti**.
 - **BCN20000 jest potpuno netaknut.** Metapodaci, isključenja i slike prvi put su otvoreni tek nakon što su model i prag zaključani. Evaluacija je pokrenuta jednom.
 - Zato je BCN20000 najpošteniji pokazatelj kako se model ponaša u novoj ustanovi.
 
@@ -74,7 +74,7 @@ Ove analize su **naknadne i opisne**. Nisu bile u `Plan_v2.md` i ne utječu ni n
 
 ## Provjera ponovljivosti evaluacije
 
-Nakon uređivanja bilježnice (dodani su samo komentari, logika je ista) ponovno su pokrenute sve ćelije **osim treniranja**: evaluacija, HIBA, BCN20000, analize, Grad-CAM, demo i dodatne analize.
+Ponovno su pokrenute sve ćelije **osim treniranja**: evaluacija, HIBA, BCN20000, analize, Grad-CAM, demo i dodatne analize.
 
 - Isti model (epoha 6, val AUC 0,9017) i ponovno izabran **isti prag 0,2894**.
 - Svi rezultati **identični** prethodnima: HAM test 147 / 19 / 901 / 437, HIBA 141 / 55 / 834 / 250, BCN20000 305 / 390 / 3 652 / 501; isti AUC-ovi i intervali pouzdanosti.
@@ -82,9 +82,9 @@ Nakon uređivanja bilježnice (dodani su samo komentari, logika je ista) ponovno
 
 ---
 
-## Unaprijed zapisane usporedbe (PRIJE pokretanja)
+## Usporedni modeli – plan
 
-Zadane su tri usporedbe. Zapisane su ovdje prije nego što je ijedna pokrenuta. **Glavni model (epoha 6) i prag 0,2894 ostaju glavni rezultat bez obzira na ishod usporedbi.**
+Tri usporedbe, s pravilima određenima prije pokretanja. **Glavni model (epoha 6) i prag 0,2894 ostaju glavni rezultat bez obzira na ishod usporedbi.**
 
 | usporedba | što se mijenja | sve ostalo |
 |---|---|---|
@@ -98,13 +98,13 @@ Zadane su tri usporedbe. Zapisane su ovdje prije nego što je ijedna pokrenuta. 
 - Seedovi se izvješćuju kao srednja vrijednost ± SD (glavni model + 2 seeda).
 - Usporedni modeli spremaju se u zasebne mape (`runs/usporedba_*`, `rezultati/usporedba/`); glavni model i `prag.json` se ne diraju.
 
-**Dodatne analize bez treniranja (isti dan):** tablica osjetljivosti i specifičnosti za više pragova (eksploratorno, ne bira se novi prag), Brier score, Grad-CAM na BCN-u, i usporedba jedinica evaluacije (prva slika / nasumična slika / prosjek po leziji) na sva tri skupa. Za posljednju se računa skor za sve BCN slike (17 157). Glavni BCN rezultat ostaje prva slika po leziji.
+**Dodatne analize bez treniranja:** tablica osjetljivosti i specifičnosti za više pragova (eksploratorno, ne bira se novi prag), Brier score, Grad-CAM na BCN-u, i usporedba jedinica evaluacije (prva slika / nasumična slika / prosjek po leziji) na sva tri skupa. Za posljednju se računa skor za sve BCN slike (17 157). Glavni BCN rezultat ostaje prva slika po leziji.
 
 ---
 
 ## Rezultati usporedbi i dodatnih analiza
 
-Sve je pokrenuto prema gornjem zapisu. Glavni model i prag nisu mijenjani; kontrolna evaluacija glavnog modela ponovno je dala prag 0,2894 i iste brojeve.
+Sve je pokrenuto prema gornjem planu. Glavni model i prag nisu mijenjani; kontrolna evaluacija glavnog modela ponovno je dala prag 0,2894 i iste brojeve.
 
 | model | najbolja epoha | prag (val) | AUC val | AUC test | AUC HIBA | AUC BCN | osj. test | osj. BCN |
 |---|---|---|---|---|---|---|---|---|
@@ -124,9 +124,7 @@ Sve je pokrenuto prema gornjem zapisu. Glavni model i prag nisu mijenjani; kontr
 
 Četiri dodatne opisne provjere: AUC u podskupinama (histološki potvrđeni; melanom nasuprot nevusu), provjera prečaca bojama (praćeni nasuprot operiranim nevusima), bootstrap intervali po lezijama/pacijentima i neovisni ponovni izračun glavnih brojeva. Ne mijenjaju model ni prag.
 
-**Ispravljene formulacije u tekstu:** „uvijek malo padne” (vidi gore); dijagram kalibracije nije „sav ispod dijagonale” (najniži skorovi na BCN-u su iznad); Brier nije čista mjera kalibracije; HAM *akiec* = aktinička keratoza + Bowenova bolest, ne SCC; „raznolikost podataka važnija od mreže” i „trening na više ustanova je rješenje” su hipoteze; AUC (ne ovisi o pragu) odvojen od osjetljivosti (ovisi); definirana „prva slika” na BCN-u; brojevi slika vezani uz preuzetu verziju metapodataka; zamrznuta mreža ažurira BatchNorm statistike.
-
-**Razmotreno, ali nije provedeno:** normalizacija boja i provjera „jedna ustanova izostavljena” – zahtijevale bi novi trening nakon gledanja vanjskih rezultata, pa su ostavljene za budući rad.
+**Nije provedeno:** normalizacija boja i provjera „jedna ustanova izostavljena” – zahtijevale bi novi trening nakon gledanja vanjskih rezultata, pa su ostavljene za budući rad.
 
 **Rezultati 13l–13o:**
 - **Usporedivost skupova (13l):** na histološki potvrđenim lezijama AUC je HAM 0,819, HIBA 0,765, BCN 0,751 (svi: 0,894 / 0,823 / 0,754); melanom nasuprot operiranom nevusu 0,801 / 0,764 / 0,700. Velik dio prednosti HAM testa dolazi od nevusa bez histologije (u HAM-u praćenih digitalnom dermatoskopijom): na njima je specifičnost 0,911, a na operiranim nevusima 0,332. Na usporedivim lezijama razlika HAM–BCN u AUC-u pada s 0,14 na 0,07. Veći udio BCC-a ne objašnjava pad na BCN-u (bez BCC-a AUC je ondje 0,709, dakle niži); na HIBA-i BCC pridonosi (0,823 → 0,862 bez BCC-a). Osjetljivost se ne mijenja jer su svi melanomi histološki potvrđeni.

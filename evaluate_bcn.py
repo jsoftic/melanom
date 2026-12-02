@@ -1,6 +1,6 @@
 #
 # ZAVRŠNI NEOVISNI TEST na BCN20000 (Barcelona) – skup koji nikad prije nije gledan
-# Isti model i ISTI prag (prag.json, izabran na HAM validaciji). Jedna slika po leziji (popis iz bilježnice).
+# Isti model i ISTI prag (prag.json, izabran na HAM validaciji). Jedna slika po leziji (popis lezija iz ćelije 10b).
 #
 import json                                   # čitanje praga
 from pathlib import Path                      # putanje
@@ -22,7 +22,7 @@ BCN_DIR = Path("data") / "bcn20000"                                        # BCN
 BCN_POPIS = Path("rezultati") / "eda" / "bcn_test_popis.csv"               # popis iz ćelije 10b
 HAM_TEST_PRED = Path("rezultati") / "evaluacija" / "predikcije_test.csv"   # za usporedni ROC
 HIBA_PRED = Path("rezultati") / "hiba" / "predikcije_hiba.csv"             # za usporedni ROC
-REZ_DIR = Path("rezultati") / "bcn"                                        # kamo spremamo rezultate
+REZ_DIR = Path("rezultati") / "bcn"                                        # mapa za rezultate
 BATCH_SIZE = 32
 NUM_WORKERS = 4
 
@@ -81,7 +81,7 @@ def main():
     plt.plot([0, 1], [0, 1], "--", color="gray", label="slučajni model")
     plt.xlabel("1 − specifičnost")
     plt.ylabel("osjetljivost")
-    plt.title("ROC – jedan model, tri bolnice")
+    plt.title("ROC – jedan model, tri skupa podataka")
     plt.legend()
     plt.tight_layout()
     plt.savefig(REZ_DIR / "roc_tri_skupa.png", dpi=150)
@@ -99,5 +99,5 @@ def main():
     print(f"\nSpremljeno u {REZ_DIR}")
 
 
-if __name__ == "__main__":     # pokreće se samo kad skriptu pokrenemo izravno
+if __name__ == "__main__":     # pokreće se samo kad se skripta pokrene izravno
     main()

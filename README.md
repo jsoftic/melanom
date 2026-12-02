@@ -14,7 +14,7 @@ Binarna klasifikacija dermatoskopske slike: **je li lezija melanom (1) ili nije 
 
 Klinički cilj je **ne propustiti melanom**. Zato je glavna metrika **osjetljivost (recall) za melanom**. Lažno pozitivan nalaz (nepotrebno upućivanje dermatologu) prihvatljiviji je od lažno negativnog (propušten melanom). Točnost se navodi samo informativno: melanoma je oko 11 %, pa bi model koji uvijek kaže „nije melanom” imao oko 89 % točnosti i ne bi pronašao nijedan melanom.
 
-Projekt nije samo treniranje modela. Glavno pitanje je **što se događa kad isti model i isti prag primijenimo na podatke iz drugih ustanova**.
+Projekt nije samo treniranje modela. Glavno pitanje je **što se događa kad se isti model i isti prag primijene na podatke iz drugih ustanova**.
 
 ## 2. Podaci
 
@@ -67,7 +67,7 @@ data/
 | **Rotacija i zrcaljenje** | Dermatoskopska lezija nema „gore” ni „lijevo”: zakrenuta lezija je ista lezija. |
 | **Bez grayscale, blagi ColorJitter** | Boja je dijagnostički znak (ABCD); blagi ColorJitter samo oponaša razlike između kamera. |
 | **Težine klasa** | Melanoma je ~8× manje; bez težina model bi „naučio” da se isplati uvijek reći „ostalo”. Propušten melanom tako „boli” ~8× više. |
-| **Prag na validaciji, cilj 95 %** | Propušten melanom klinički je skuplji od nepotrebnog upućivanja. Prag 0,5 nije prirodno pravilo, nego zadana vrijednost. Rezerva od 95 % uvedena je jer je u razvojnoj verziji prag na 90 % na testu dao 84 % (vidi `DNEVNIK_EKSPERIMENATA.md`). |
+| **Prag na validaciji, cilj 95 %** | Propušten melanom klinički je skuplji od nepotrebnog upućivanja. Prag 0,5 nije prirodno pravilo, nego zadana vrijednost. Rezerva od 95 % uvedena je jer je u razvojnoj verziji prag na 90 % na testu dao 84 %. |
 | **AUC za odabir epohe** | AUC ne ovisi o pragu i ne zavarava ga neravnoteža klasa kao točnost. |
 
 ### Hiperparametri
@@ -82,7 +82,7 @@ data/
 | seed | 42 (podjela i trening) |
 | uređaj / trajanje | CPU (AMD Ryzen AI 9 HX 370), ~5 min po epohi, ~50 min ukupno |
 
-Odluke verzije 2 zapisane prije njezine evaluacije: `Plan_v2.md`. Tijek rada i što je kada viđeno: `DNEVNIK_EKSPERIMENATA.md`.
+Razvoj verzija (v1 → v2) i redoslijed provjera: `DNEVNIK_EKSPERIMENATA.md`.
 
 ## 4. Rezultati
 
@@ -123,7 +123,7 @@ Model iz 6. epohe (val AUC 0,902). Zaključani prag = **0,289**. Postupak je **r
 - **Analiza pogrešaka:** model griješi sa sigurnošću (dio propuštenih melanoma ima skor ≈ 0). Velik dio lažnih uzbuna na HIBA-i su drugi karcinomi kože (BCC i SCC: 124 od 250).
 - **Grad-CAM** (HAM, HIBA i BCN; kvalitativno, 4 slike po skupini u svakom skupu): kod pogođenih melanoma model uglavnom gleda leziju, a kod propuštenih često nigdje ne nalazi dokaz za melanom. Na tom malom uzorku nije uočeno da koristi mjerilo, rub dermatoskopa ni dlake. Grad-CAM pokazuje *gdje* model gleda, ali ne dokazuje da prepoznaje medicinski relevantne znakove.
 
-### Usporedni modeli (unaprijed zapisani u dnevniku, uspoređeni na validaciji)
+### Usporedni modeli (uspoređeni na validaciji)
 | model | AUC validacija | AUC HAM test | AUC HIBA | AUC BCN |
 |---|---|---|---|---|
 | logistička regresija na histogramu boja | 0,777 | 0,722 | 0,660 | 0,602 |
@@ -160,13 +160,13 @@ Grafovi i tablice: mapa `rezultati/` (EDA, evaluacija, HIBA, BCN, analiza pogre�
 - Samo dermatoskopske slike; oznake nevusa u HAM10000 dijelom bez histološke potvrde.
 - HAM10000 nema `patient_id`: podjela po leziji, ne po pacijentu.
 - Prag je odabran na **jednom skupu** (HAM validacija, 164 melanoma) i ne prenosi se na druge ustanove.
-- **HAM test i HIBA viđeni su u razvojnoj verziji 1**; potpuno netaknut je samo BCN20000 (vidi `DNEVNIK_EKSPERIMENATA.md`).
+- **HAM test i HIBA viđeni su u razvojnoj verziji 1**; potpuno netaknut je samo BCN20000.
 - Skor modela nije kalibrirana vjerojatnost.
 - Wilsonovi intervali po slici ne uzimaju u obzir ovisnost slika iste lezije ili pacijenta (bootstrap po lezijama ili pacijentima, 13n, daje gotovo iste intervale).
 - U HAM10000 nevusi bez histologije (praćeni) snimljeni su drugim uređajem; same boje ih od operiranih razlikuju s AUC 0,997 (13m) – mogući prečac koji glavni HAM rezultat čini optimističnim.
 - Brojevi slika i lezija odnose se na preuzete verzije metapodataka (ISIC Archive se mijenja) i mogu se razlikovati od brojeva u izvornim člancima.
 - BCN „prva slika po leziji” = prvi redak lezije u metapodatkovnoj tablici, redoslijedom kojim ga daje ISIC; nasumična slika i prosjek daju sličan rezultat (13k).
-- Usporedni modeli i dodatni seedovi su naknadne analize (vidi `DNEVNIK_EKSPERIMENATA.md`).
+- Usporedni modeli i dodatni seedovi naknadne su analize; ne mijenjaju glavni model ni prag.
 - Model **nije validiran u stvarnom kliničkom radu** i ne zamjenjuje dermatologa ni patohistologiju.
 
 **Što bi se moglo poboljšati:**
@@ -191,7 +191,7 @@ pip install -r requirements.txt
 **Cijeli postupak od početka** (bilježnica vodi kroz sve korake):
 1. Preuzmi podatke u mapu `data/` (vidi poglavlje 2).
 2. `python podijeli_ham.py` – podjela po leziji, kopira slike u `data_split/`.
-3. `python train_melanom.py` – treniranje (najprije s `PROBNI_RAD = True`, zatim `False`; ~50 min na CPU). Model: `runs/melanom_resnet18/best_model.pt`.
+3. `python train_melanom.py` – treniranje (`PROBNI_RAD = True` za kratki probni rad). Model: `runs/melanom_resnet18/best_model.pt`.
 4. `python evaluate_melanom.py` – odabir praga na validaciji i jedna provjera na testu.
 5. `python evaluate_hiba.py` i `python evaluate_bcn.py` – vanjske provjere (BCN treba popis iz bilježnice, ćelija 10b).
 6. Bilježnica: lokalna prilagodba praga, analiza pogrešaka, Grad-CAM, dodatne analize (13b–13o) i demo.
@@ -210,7 +210,7 @@ evaluate_bcn.py           završni test BCN20000
 train_usporedba.py        usporedni modeli (zamrznuta mreža, dodatni seedovi)
 evaluate_usporedba.py     evaluacija usporednih modela istim pravilom
 requirements.txt
-Plan_v2.md                odluke zapisane prije evaluacije
+Plan_v2.md                plan verzije 2
 DNEVNIK_EKSPERIMENATA.md  što je kada napravljeno i viđeno (v1 → v2 → dodatne analize)
 runs/melanom_resnet18/    best_model.pt, TensorBoard zapisi
 rezultati/                grafovi, tablice, predikcije, prag.json, podjela_ham.csv
