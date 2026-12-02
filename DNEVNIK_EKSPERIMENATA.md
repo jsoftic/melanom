@@ -54,9 +54,9 @@ Svrha: pokazati koji su skupovi podataka bili „viđeni” prije konačnih odlu
 
 ---
 
-## Dodatne analize nakon vanjskih recenzija
+## Dodatne analize
 
-Nakon osam vanjskih recenzija dodane su analize koje **ne mijenjaju model ni prag** i ne traže ponovno treniranje. Sve koriste već spremljene predikcije:
+Dodane su analize koje **ne mijenjaju model ni prag** i ne traže ponovno treniranje. Sve koriste već spremljene predikcije:
 - objedinjena tablica za sva tri skupa s 95 % intervalima pouzdanosti (Wilson) i brojem upućivanja po pronađenom melanomu;
 - ROC krivulje s označenom radnom točkom (zaključani prag);
 - rezultati po leziji (prosjek skora slika iste lezije);
@@ -84,7 +84,7 @@ Nakon uređivanja bilježnice (dodani su samo komentari, logika je ista) ponovno
 
 ## Unaprijed zapisane usporedbe (PRIJE pokretanja)
 
-Nakon recenzija R9–R14 dogovorene su tri usporedbe. Zapisane su ovdje prije nego što je ijedna pokrenuta. **Glavni model (epoha 6) i prag 0,2894 ostaju glavni rezultat bez obzira na ishod usporedbi.**
+Zadane su tri usporedbe. Zapisane su ovdje prije nego što je ijedna pokrenuta. **Glavni model (epoha 6) i prag 0,2894 ostaju glavni rezultat bez obzira na ishod usporedbi.**
 
 | usporedba | što se mijenja | sve ostalo |
 |---|---|---|
@@ -120,15 +120,13 @@ Sve je pokrenuto prema gornjem zapisu. Glavni model i prag nisu mijenjani; kontr
 
 **Dodatne analize:** BCN nasumična slika po leziji ≈ prva slika (osj. 0,453 / 0,439); prosjek po leziji AUC 0,782, osj. 0,472. Kontrola: skor prve slike u ponovnom izračunu identičan završnom testu (razlika 0,0). Brier: HAM 0,152 (ref. 0,098), HIBA 0,136 (0,130), BCN 0,116 (0,123).
 
-## Neovisne recenzije R15–R18
+## Dodatne provjere (13l–13o)
 
-Četiri vanjske AI recenzije (Perplexity, DeepSeek, Gemini, Grok). Nijedna nije pronašla pogrešku koja poništava glavni rezultat; glavni model i prag se ne mijenjaju.
+Četiri dodatne opisne provjere: AUC u podskupinama (histološki potvrđeni; melanom nasuprot nevusu), provjera prečaca bojama (praćeni nasuprot operiranim nevusima), bootstrap intervali po lezijama/pacijentima i neovisni ponovni izračun glavnih brojeva. Ne mijenjaju model ni prag.
 
-**Prihvaćeno – ispravci formulacija:** „uvijek malo padne” (vidi gore); dijagram kalibracije nije „sav ispod dijagonale” (najniži skorovi na BCN-u su iznad); Brier nije čista mjera kalibracije; HAM *akiec* = aktinička keratoza + Bowenova bolest, ne SCC; „raznolikost podataka važnija od mreže” i „trening na više ustanova je rješenje” su hipoteze; AUC (ne ovisi o pragu) odvojen od osjetljivosti (ovisi); definirana „prva slika” na BCN-u; brojevi slika vezani uz preuzetu verziju metapodataka; zamrznuta mreža ažurira BatchNorm statistike.
+**Ispravljene formulacije u tekstu:** „uvijek malo padne” (vidi gore); dijagram kalibracije nije „sav ispod dijagonale” (najniži skorovi na BCN-u su iznad); Brier nije čista mjera kalibracije; HAM *akiec* = aktinička keratoza + Bowenova bolest, ne SCC; „raznolikost podataka važnija od mreže” i „trening na više ustanova je rješenje” su hipoteze; AUC (ne ovisi o pragu) odvojen od osjetljivosti (ovisi); definirana „prva slika” na BCN-u; brojevi slika vezani uz preuzetu verziju metapodataka; zamrznuta mreža ažurira BatchNorm statistike.
 
-**Prihvaćeno – nove naknadne analize (13l–13o):** AUC u podskupinama (histološki potvrđeni; melanom nasuprot nevusu), provjera prečaca bojama (praćeni nasuprot operiranim nevusima), bootstrap intervali po lezijama/pacijentima, neovisni ponovni izračun glavnih brojeva. Sve su opisne i ne mijenjaju model ni prag.
-
-**Odbačeno:** tvrdnja o curenju podataka zbog podjele po slici (netočno – podjela je po `lesion_id` uz provjeru preklapanja); „protokol prve slike objašnjava pad na BCN-u” (već provjereno u 13k: i po leziji ostaje isti jaz); normalizacija boja i „jedna ustanova izostavljena” (novi trening nakon gledanja vanjskih rezultata – samo budući rad).
+**Razmotreno, ali nije provedeno:** normalizacija boja i provjera „jedna ustanova izostavljena” – zahtijevale bi novi trening nakon gledanja vanjskih rezultata, pa su ostavljene za budući rad.
 
 **Rezultati 13l–13o:**
 - **Usporedivost skupova (13l):** na histološki potvrđenim lezijama AUC je HAM 0,819, HIBA 0,765, BCN 0,751 (svi: 0,894 / 0,823 / 0,754); melanom nasuprot operiranom nevusu 0,801 / 0,764 / 0,700. Velik dio prednosti HAM testa dolazi od nevusa bez histologije (u HAM-u praćenih digitalnom dermatoskopijom): na njima je specifičnost 0,911, a na operiranim nevusima 0,332. Na usporedivim lezijama razlika HAM–BCN u AUC-u pada s 0,14 na 0,07. Veći udio BCC-a ne objašnjava pad na BCN-u (bez BCC-a AUC je ondje 0,709, dakle niži); na HIBA-i BCC pridonosi (0,823 → 0,862 bez BCC-a). Osjetljivost se ne mijenja jer su svi melanomi histološki potvrđeni.

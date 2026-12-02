@@ -2,7 +2,7 @@
 # PODJELA HAM10000 NA TRENING (70 %), VALIDACIJU (15 %) I TEST (15 %) – PO LEZIJI
 # Sve slike iste lezije idu u isti skup (inače bi model na testu "prepoznao" lezije iz treninga).
 # Stratificirano po melanomu: u svakom skupu podjednak udio melanoma.
-# Slike se kopiraju u data_split/<skup>/<klasa>, da ImageFolder radi kao u prošlom projektu.
+# Slike se kopiraju u data_split/<skup>/<klasa>, da ih ImageFolder može čitati (naziv mape = klasa).
 #
 import shutil                                          # kopiranje datoteka
 from pathlib import Path                               # putanje do mapa i datoteka

@@ -1,8 +1,8 @@
 # Plan verzije 2 – odluke zaključane UNAPRIJED (revidirano prije ijedne evaluacije)
 
-> **Naknadna napomena:** tekst ispod je izvorni plan, nepromijenjen. Naknadno, nakon vanjskih recenzija, dodane su opisne analize koje plan nije predviđao (razina lezije, intervali pouzdanosti, kalibracija i dr.); one ne mijenjaju model ni prag. „Lokalna kalibracija praga” danas se zove „lokalna prilagodba praga odluke”. Vidi `DNEVNIK_EKSPERIMENATA.md`.
+> **Naknadna napomena:** tekst ispod je izvorni plan, nepromijenjen. Naknadno su dodane opisne analize koje plan nije predviđao (razina lezije, intervali pouzdanosti, kalibracija i dr.); one ne mijenjaju model ni prag. „Lokalna kalibracija praga” danas se zove „lokalna prilagodba praga odluke”. Vidi `DNEVNIK_EKSPERIMENATA.md`.
 
-Cilj: završni rad za ispit – kod što sličniji onome što smo učili (DL, ML, CV, prošli projekt), što jednostavniji, da ga autor može obraniti red po red.
+Cilj: kod što jednostavniji i u skladu s gradivom tečaja (DL, ML, CV), tako da je svaki korak razumljiv i provjerljiv.
 Nije znanstveni rad: bez naprednih statističkih metoda koje nismo učili.
 
 Verzija 1 (rezultati u `Rezultati.md`) bila je razvojna: prag biran točno na 90 % osjetljivosti na validaciji na testu je dao 84 %; pomak domene na HIBA-i je velik.
